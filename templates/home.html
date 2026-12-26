@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block main %}
+<h1>How can we help?</h1>
+<p>Open the chat to ask a question. It searches these pages and answers on your own AI account.</p>
+<ul>
+  {% for path, page in pages.items() %}<li><a href="{{ path }}">{{ page.title }}</a></li>
+  {% endfor %}
+</ul>
+{% endblock %}

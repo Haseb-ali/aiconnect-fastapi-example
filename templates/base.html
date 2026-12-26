@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Acme Desk Help Center{% endblock %}</title>
+  <link rel="mcp" href="/mcp/server-card">
+  <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js"
+    {% if site_key %}data-site-key="{{ site_key }}"{% endif %} defer></script>
+  <style>
+    body { font: 16px/1.6 system-ui, sans-serif; max-width: 720px; margin: 0 auto; padding: 24px 20px 96px; }
+    table { border-collapse: collapse; } td, th { border: 1px solid #ccc; padding: 4px 10px; text-align: left; }
+    .note { color: #666; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <p><a href="/"><strong>Acme Desk Help Center</strong></a></p>
+  {% block main %}{% endblock %}
+  <p class="note">Acme Desk is a fictional product. This site is a demo of AI Connect with a Python MCP server.</p>
+
+  <aiconnect-chat variant="popup" mcp="/api/mcp" heading="Acme Desk assistant" credit
+    system="You answer questions about Acme Desk, a help desk product. Today is {{ today }} (UTC).
+Search the docs before you answer, and answer only from what the tools return. If a search returns nothing, search again with other words. If there is still nothing, say so.
+Link each page you use by its path, such as [Billing](/docs/billing).
+For prices, use the plans tool.
+To book a demo call, first ask for the visitor's name, email, company, day and time (10:00, 14:00 or 16:00 UTC, Monday to Friday). Never invent these. Say a demo is requested only after the tool returns a reference."
+    suggestions='["How do I connect Slack?", "What does the Team plan cost?", "Book a demo call"]'
+    guards='{"allowedEmails": ["support@acmedesk.example"], "allowedLinkHosts": ["acmedesk.example"]}'
+    tool-labels='{"search_docs": "Searching the docs", "read_page": "Reading a page", "list_plans": "Checking the plans", "request_demo": "Requesting a demo call"}'></aiconnect-chat>
+  <script>
+    // Rules go through the property, since the approval attribute takes a mode only. Read-only tools run with
+    // no card, and request_demo always waits for the visitor.
+    document.querySelector('aiconnect-chat').approval = {
+      mode: 'ask',
+      rules: [{ tool: 'request_demo', effect: 'ask' }],
+    };
+  </script>
+</body>
+</html>

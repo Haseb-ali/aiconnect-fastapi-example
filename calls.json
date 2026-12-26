@@ -1,0 +1,11 @@
+[
+  { "tool": "search_docs", "args": { "query": "connect slack" }, "expect": "results" },
+  { "tool": "search_docs", "args": { "query": "plan", "limit": 8 }, "expect": "results" },
+  { "tool": "search_docs", "args": { "query": "zeppelin" }, "expect": "empty" },
+  { "tool": "search_docs", "args": { "query": "slack", "limit": 50 }, "expect": "error" },
+  { "tool": "read_page", "args": { "path": "/docs/billing" }, "expect": "results" },
+  { "tool": "read_page", "args": { "path": "/docs/missing" }, "expect": "error" },
+  { "tool": "list_plans", "args": {}, "expect": "results" },
+  { "tool": "request_demo", "args": { "name": "Ada Lovelace", "email": "ada@example.com", "company": "Engines", "day": "2020-01-03", "time": "10:00" }, "expect": "error" },
+  { "tool": "request_demo", "args": { "name": "Ada Lovelace" }, "expect": "error" }
+]

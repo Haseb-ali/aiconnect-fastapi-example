@@ -1,0 +1,336 @@
+{
+ "pages": {
+  "/docs/api-and-webhooks": {
+   "title": "API and webhooks",
+   "text": "## Create an API key\n\nAn admin creates keys in **Settings > API**. A key shows once, so store it safely. Send it in the `Authorization: Bearer` header.\n\n## Rate limits\n\nThe Team plan allows 120 requests a minute and the Business plan 600. Past the limit, the API answers 429 with a `Retry-After` header.\n\n## Webhooks\n\nAdd an address in **Settings > Webhooks** to hear about `ticket.created`, `ticket.updated` and `ticket.closed`. Each delivery is signed in the `X-Acme-Signature` header. A failed delivery is sent again up to 5 times over 24 hours."
+  },
+  "/docs/automations": {
+   "title": "Automations",
+   "text": "Automations act on tickets for you. They are part of the Team and Business plans.\n\n## Create a rule\n\nGo to **Settings > Automations** and choose **New rule**. Pick a trigger, such as a new ticket, then conditions and actions. Rules run from top to bottom.\n\n## Assign tickets automatically\n\nUse the action **Assign to**. Round robin shares new tickets evenly between agents who are online.\n\n## Saved replies\n\nType `/` in the reply box to insert a saved reply. Create them in **Settings > Saved replies**. Saved replies are on every plan."
+  },
+  "/docs/billing": {
+   "title": "Billing and invoices",
+   "text": "Only workspace owners see billing. Everything is in **Settings > Billing**.\n\n## Payment methods\n\nAcme Desk takes Visa, Mastercard and American Express. Business customers on annual billing can also pay by bank transfer.\n\n## Download an invoice\n\nOpen **Settings > Billing > Invoices** and choose **Download PDF**. To add a VAT number or a billing address, edit **Company details** first. It applies to later invoices only.\n\n## Refunds\n\nAsk for a refund within 30 days of a first payment and you get it in full. Renewals are not refunded, but you keep access until the period ends.\n\n## Failed payments\n\nAfter a failed payment, the card is tried again after 3, 5 and 7 days. If the last try fails, the workspace moves to Starter. No ticket is deleted."
+  },
+  "/docs/email-setup": {
+   "title": "Email setup",
+   "text": "Use your own support address, such as help@yourcompany.example, with Acme Desk.\n\n## Forward your support address\n\nIn your email provider, forward the support address to the inbox address shown in **Settings > Inboxes**. Acme Desk sends a confirmation code as a ticket. Paste it in your provider to finish.\n\n## Verify your domain\n\nAdd the two DKIM records and the SPF record from **Settings > Domains** to your DNS. Verification usually takes under an hour and can take up to 48 hours. Until it is done, replies go out from an acmedesk.example address.\n\n## Emails are not arriving\n\nCheck that forwarding is still on, then look in **Tickets > Spam**. If a sender was marked as spam by mistake, open the ticket and choose **Not spam**."
+  },
+  "/docs/faq": {
+   "title": "Frequently asked questions",
+   "text": "## Is there a mobile app?\n\nYes, for iPhone and Android. Agents answer tickets and get notifications. Settings are on the web only.\n\n## Which languages does Acme Desk support?\n\nThe agent interface is in English, French, Spanish and German. The help center and the chat widget work in any language.\n\n## How do I contact support?\n\nWrite to support@acmedesk.example. The team answers within one business day, and within two hours on the Business plan.\n\n## Can I see a demo?\n\nYes. Ask the chat on this page to book a demo call. Calls take 30 minutes, Monday to Friday at 10:00, 14:00 or 16:00 UTC."
+  },
+  "/docs/getting-started": {
+   "title": "Getting started",
+   "text": "Acme Desk turns customer emails and chats into tickets your team answers in one place. Setup takes about ten minutes.\n\n## Create your workspace\n\nSign up with your work email and pick a workspace name. The name becomes your address, such as `yourteam.acmedesk.example`. You can change it once in **Settings > Workspace**.\n\n## Add your first inbox\n\nGo to **Settings > Inboxes** and choose **Add inbox**. Every message sent to that address becomes a ticket. See [Email setup](/docs/email-setup) to use your own domain.\n\n## Next steps\n\nInvite your team from [Team and roles](/docs/team-and-roles), then add the [live chat widget](/docs/live-chat)."
+  },
+  "/docs/import-export": {
+   "title": "Import and export data",
+   "text": "## Import tickets\n\nGo to **Settings > Import** to bring tickets from another help desk or from a CSV file of up to 100 MB. An import runs in the background, and you get an email when it ends.\n\n## Export tickets\n\nAn owner or an admin exports tickets and contacts as CSV or JSON in **Settings > Export**. The download link works for 24 hours.\n\n## Close your workspace\n\nAn owner closes the workspace in **Settings > Workspace > Close**. Data stays for 30 days, so you can come back, and is then deleted for good."
+  },
+  "/docs/integrations": {
+   "title": "Integrations",
+   "text": "Integrations are part of the Team and Business plans. Find them in **Settings > Integrations**.\n\n## Slack\n\nChoose **Connect Slack**, approve the Acme Desk app, then pick a channel. New tickets post to the channel, and a reply in the thread goes to the customer. You need permission to install apps in your Slack workspace.\n\n## HubSpot\n\nChoose **Connect HubSpot** and sign in as a HubSpot super admin. Tickets show the contact's company and deal stage. Contacts sync every 15 minutes.\n\n## Shopify\n\nAdd the Acme Desk app from the Shopify app list. Tickets show the customer's last five orders and their delivery status.\n\n## Something else\n\nUse [the API and webhooks](/docs/api-and-webhooks) to connect any other tool."
+  },
+  "/docs/live-chat": {
+   "title": "Live chat widget",
+   "text": "Live chat is part of the Team and Business plans.\n\n## Install the widget\n\nCopy the snippet from **Settings > Live chat** and paste it before the closing `</body>` tag of your site. The chat bubble shows within a minute.\n\n## Set your hours\n\nChoose the hours your team answers in **Settings > Live chat > Hours**. Outside these hours, the widget takes a message and creates a ticket.\n\n## Change the look\n\nYou can set the color, the greeting and the position. The Business plan also removes the Acme Desk logo."
+  },
+  "/docs/plans": {
+   "title": "Plans and pricing",
+   "text": "Acme Desk has three plans, priced per agent and per month in US dollars.\n\n| Plan | Price | Agents |\n|---|---|---|\n| Starter | $0 | up to 2 |\n| Team | $19 | up to 25 |\n| Business | $49 | unlimited |\n\n## Free trial\n\nEvery new workspace gets the Team plan free for 14 days, with no card. After the trial, the workspace moves to Starter unless you choose a plan.\n\n## Annual billing\n\nPay for a year up front and get two months free on Team and Business.\n\n## Change your plan\n\nAn owner changes the plan in **Settings > Billing**. An upgrade starts at once and is prorated. A downgrade starts at the end of the billing period."
+  },
+  "/docs/security": {
+   "title": "Security and privacy",
+   "text": "## Two-factor authentication\n\nTurn on two-factor authentication in **Profile > Security** with any authenticator app. An owner can require it for the whole team.\n\n## Single sign-on\n\nSAML single sign-on (SSO) works with Okta, Microsoft Entra ID and Google Workspace. It is part of the Business plan.\n\n## Where data is stored\n\nYou choose the European Union or the United States when you create a workspace. The region cannot change later. Data is encrypted in transit and at rest.\n\n## Reset a password\n\nChoose **Forgot password** on the sign in page. The reset link works for one hour."
+  },
+  "/docs/team-and-roles": {
+   "title": "Team and roles",
+   "text": "## Invite teammates\n\nGo to **Settings > Team** and choose **Invite**. The invitation link works for 7 days. Each accepted invitation adds one paid agent on the Team and Business plans.\n\n## Roles\n\n- **Owner**: everything, billing included.\n- **Admin**: all settings except billing.\n- **Agent**: answers tickets and edits help articles.\n- **Viewer**: reads tickets and reports. Viewers are free.\n\n## Remove someone\n\nOpen the person in **Settings > Team** and choose **Remove**. Their open tickets go back to the unassigned queue."
+  }
+ },
+ "passages": [
+  {
+   "path": "/docs/api-and-webhooks",
+   "title": "API and webhooks",
+   "heading": "Create an API key",
+   "text": "An admin creates keys in **Settings > API**. A key shows once, so store it safely. Send it in the `Authorization: Bearer` header."
+  },
+  {
+   "path": "/docs/api-and-webhooks",
+   "title": "API and webhooks",
+   "heading": "Rate limits",
+   "text": "The Team plan allows 120 requests a minute and the Business plan 600. Past the limit, the API answers 429 with a `Retry-After` header."
+  },
+  {
+   "path": "/docs/api-and-webhooks",
+   "title": "API and webhooks",
+   "heading": "Webhooks",
+   "text": "Add an address in **Settings > Webhooks** to hear about `ticket.created`, `ticket.updated` and `ticket.closed`. Each delivery is signed in the `X-Acme-Signature` header. A failed delivery is sent again up to 5 times over 24 hours."
+  },
+  {
+   "path": "/docs/automations",
+   "title": "Automations",
+   "heading": "Automations",
+   "text": "Automations act on tickets for you. They are part of the Team and Business plans."
+  },
+  {
+   "path": "/docs/automations",
+   "title": "Automations",
+   "heading": "Create a rule",
+   "text": "Go to **Settings > Automations** and choose **New rule**. Pick a trigger, such as a new ticket, then conditions and actions. Rules run from top to bottom."
+  },
+  {
+   "path": "/docs/automations",
+   "title": "Automations",
+   "heading": "Assign tickets automatically",
+   "text": "Use the action **Assign to**. Round robin shares new tickets evenly between agents who are online."
+  },
+  {
+   "path": "/docs/automations",
+   "title": "Automations",
+   "heading": "Saved replies",
+   "text": "Type `/` in the reply box to insert a saved reply. Create them in **Settings > Saved replies**. Saved replies are on every plan."
+  },
+  {
+   "path": "/docs/billing",
+   "title": "Billing and invoices",
+   "heading": "Billing and invoices",
+   "text": "Only workspace owners see billing. Everything is in **Settings > Billing**."
+  },
+  {
+   "path": "/docs/billing",
+   "title": "Billing and invoices",
+   "heading": "Payment methods",
+   "text": "Acme Desk takes Visa, Mastercard and American Express. Business customers on annual billing can also pay by bank transfer."
+  },
+  {
+   "path": "/docs/billing",
+   "title": "Billing and invoices",
+   "heading": "Download an invoice",
+   "text": "Open **Settings > Billing > Invoices** and choose **Download PDF**. To add a VAT number or a billing address, edit **Company details** first. It applies to later invoices only."
+  },
+  {
+   "path": "/docs/billing",
+   "title": "Billing and invoices",
+   "heading": "Refunds",
+   "text": "Ask for a refund within 30 days of a first payment and you get it in full. Renewals are not refunded, but you keep access until the period ends."
+  },
+  {
+   "path": "/docs/billing",
+   "title": "Billing and invoices",
+   "heading": "Failed payments",
+   "text": "After a failed payment, the card is tried again after 3, 5 and 7 days. If the last try fails, the workspace moves to Starter. No ticket is deleted."
+  },
+  {
+   "path": "/docs/email-setup",
+   "title": "Email setup",
+   "heading": "Email setup",
+   "text": "Use your own support address, such as help@yourcompany.example, with Acme Desk."
+  },
+  {
+   "path": "/docs/email-setup",
+   "title": "Email setup",
+   "heading": "Forward your support address",
+   "text": "In your email provider, forward the support address to the inbox address shown in **Settings > Inboxes**. Acme Desk sends a confirmation code as a ticket. Paste it in your provider to finish."
+  },
+  {
+   "path": "/docs/email-setup",
+   "title": "Email setup",
+   "heading": "Verify your domain",
+   "text": "Add the two DKIM records and the SPF record from **Settings > Domains** to your DNS. Verification usually takes under an hour and can take up to 48 hours. Until it is done, replies go out from an acmedesk.example address."
+  },
+  {
+   "path": "/docs/email-setup",
+   "title": "Email setup",
+   "heading": "Emails are not arriving",
+   "text": "Check that forwarding is still on, then look in **Tickets > Spam**. If a sender was marked as spam by mistake, open the ticket and choose **Not spam**."
+  },
+  {
+   "path": "/docs/faq",
+   "title": "Frequently asked questions",
+   "heading": "Is there a mobile app?",
+   "text": "Yes, for iPhone and Android. Agents answer tickets and get notifications. Settings are on the web only."
+  },
+  {
+   "path": "/docs/faq",
+   "title": "Frequently asked questions",
+   "heading": "Which languages does Acme Desk support?",
+   "text": "The agent interface is in English, French, Spanish and German. The help center and the chat widget work in any language."
+  },
+  {
+   "path": "/docs/faq",
+   "title": "Frequently asked questions",
+   "heading": "How do I contact support?",
+   "text": "Write to support@acmedesk.example. The team answers within one business day, and within two hours on the Business plan."
+  },
+  {
+   "path": "/docs/faq",
+   "title": "Frequently asked questions",
+   "heading": "Can I see a demo?",
+   "text": "Yes. Ask the chat on this page to book a demo call. Calls take 30 minutes, Monday to Friday at 10:00, 14:00 or 16:00 UTC."
+  },
+  {
+   "path": "/docs/getting-started",
+   "title": "Getting started",
+   "heading": "Getting started",
+   "text": "Acme Desk turns customer emails and chats into tickets your team answers in one place. Setup takes about ten minutes."
+  },
+  {
+   "path": "/docs/getting-started",
+   "title": "Getting started",
+   "heading": "Create your workspace",
+   "text": "Sign up with your work email and pick a workspace name. The name becomes your address, such as `yourteam.acmedesk.example`. You can change it once in **Settings > Workspace**."
+  },
+  {
+   "path": "/docs/getting-started",
+   "title": "Getting started",
+   "heading": "Add your first inbox",
+   "text": "Go to **Settings > Inboxes** and choose **Add inbox**. Every message sent to that address becomes a ticket. See [Email setup](/docs/email-setup) to use your own domain."
+  },
+  {
+   "path": "/docs/getting-started",
+   "title": "Getting started",
+   "heading": "Next steps",
+   "text": "Invite your team from [Team and roles](/docs/team-and-roles), then add the [live chat widget](/docs/live-chat)."
+  },
+  {
+   "path": "/docs/import-export",
+   "title": "Import and export data",
+   "heading": "Import tickets",
+   "text": "Go to **Settings > Import** to bring tickets from another help desk or from a CSV file of up to 100 MB. An import runs in the background, and you get an email when it ends."
+  },
+  {
+   "path": "/docs/import-export",
+   "title": "Import and export data",
+   "heading": "Export tickets",
+   "text": "An owner or an admin exports tickets and contacts as CSV or JSON in **Settings > Export**. The download link works for 24 hours."
+  },
+  {
+   "path": "/docs/import-export",
+   "title": "Import and export data",
+   "heading": "Close your workspace",
+   "text": "An owner closes the workspace in **Settings > Workspace > Close**. Data stays for 30 days, so you can come back, and is then deleted for good."
+  },
+  {
+   "path": "/docs/integrations",
+   "title": "Integrations",
+   "heading": "Integrations",
+   "text": "Integrations are part of the Team and Business plans. Find them in **Settings > Integrations**."
+  },
+  {
+   "path": "/docs/integrations",
+   "title": "Integrations",
+   "heading": "Slack",
+   "text": "Choose **Connect Slack**, approve the Acme Desk app, then pick a channel. New tickets post to the channel, and a reply in the thread goes to the customer. You need permission to install apps in your Slack workspace."
+  },
+  {
+   "path": "/docs/integrations",
+   "title": "Integrations",
+   "heading": "HubSpot",
+   "text": "Choose **Connect HubSpot** and sign in as a HubSpot super admin. Tickets show the contact's company and deal stage. Contacts sync every 15 minutes."
+  },
+  {
+   "path": "/docs/integrations",
+   "title": "Integrations",
+   "heading": "Shopify",
+   "text": "Add the Acme Desk app from the Shopify app list. Tickets show the customer's last five orders and their delivery status."
+  },
+  {
+   "path": "/docs/integrations",
+   "title": "Integrations",
+   "heading": "Something else",
+   "text": "Use [the API and webhooks](/docs/api-and-webhooks) to connect any other tool."
+  },
+  {
+   "path": "/docs/live-chat",
+   "title": "Live chat widget",
+   "heading": "Live chat widget",
+   "text": "Live chat is part of the Team and Business plans."
+  },
+  {
+   "path": "/docs/live-chat",
+   "title": "Live chat widget",
+   "heading": "Install the widget",
+   "text": "Copy the snippet from **Settings > Live chat** and paste it before the closing `</body>` tag of your site. The chat bubble shows within a minute."
+  },
+  {
+   "path": "/docs/live-chat",
+   "title": "Live chat widget",
+   "heading": "Set your hours",
+   "text": "Choose the hours your team answers in **Settings > Live chat > Hours**. Outside these hours, the widget takes a message and creates a ticket."
+  },
+  {
+   "path": "/docs/live-chat",
+   "title": "Live chat widget",
+   "heading": "Change the look",
+   "text": "You can set the color, the greeting and the position. The Business plan also removes the Acme Desk logo."
+  },
+  {
+   "path": "/docs/plans",
+   "title": "Plans and pricing",
+   "heading": "Plans and pricing",
+   "text": "Acme Desk has three plans, priced per agent and per month in US dollars.\n\n| Plan | Price | Agents |\n|---|---|---|\n| Starter | $0 | up to 2 |\n| Team | $19 | up to 25 |\n| Business | $49 | unlimited |"
+  },
+  {
+   "path": "/docs/plans",
+   "title": "Plans and pricing",
+   "heading": "Free trial",
+   "text": "Every new workspace gets the Team plan free for 14 days, with no card. After the trial, the workspace moves to Starter unless you choose a plan."
+  },
+  {
+   "path": "/docs/plans",
+   "title": "Plans and pricing",
+   "heading": "Annual billing",
+   "text": "Pay for a year up front and get two months free on Team and Business."
+  },
+  {
+   "path": "/docs/plans",
+   "title": "Plans and pricing",
+   "heading": "Change your plan",
+   "text": "An owner changes the plan in **Settings > Billing**. An upgrade starts at once and is prorated. A downgrade starts at the end of the billing period."
+  },
+  {
+   "path": "/docs/security",
+   "title": "Security and privacy",
+   "heading": "Two-factor authentication",
+   "text": "Turn on two-factor authentication in **Profile > Security** with any authenticator app. An owner can require it for the whole team."
+  },
+  {
+   "path": "/docs/security",
+   "title": "Security and privacy",
+   "heading": "Single sign-on",
+   "text": "SAML single sign-on (SSO) works with Okta, Microsoft Entra ID and Google Workspace. It is part of the Business plan."
+  },
+  {
+   "path": "/docs/security",
+   "title": "Security and privacy",
+   "heading": "Where data is stored",
+   "text": "You choose the European Union or the United States when you create a workspace. The region cannot change later. Data is encrypted in transit and at rest."
+  },
+  {
+   "path": "/docs/security",
+   "title": "Security and privacy",
+   "heading": "Reset a password",
+   "text": "Choose **Forgot password** on the sign in page. The reset link works for one hour."
+  },
+  {
+   "path": "/docs/team-and-roles",
+   "title": "Team and roles",
+   "heading": "Invite teammates",
+   "text": "Go to **Settings > Team** and choose **Invite**. The invitation link works for 7 days. Each accepted invitation adds one paid agent on the Team and Business plans."
+  },
+  {
+   "path": "/docs/team-and-roles",
+   "title": "Team and roles",
+   "heading": "Roles",
+   "text": "- **Owner**: everything, billing included.\n- **Admin**: all settings except billing.\n- **Agent**: answers tickets and edits help articles.\n- **Viewer**: reads tickets and reports. Viewers are free."
+  },
+  {
+   "path": "/docs/team-and-roles",
+   "title": "Team and roles",
+   "heading": "Remove someone",
+   "text": "Open the person in **Settings > Team** and choose **Remove**. Their open tickets go back to the unassigned queue."
+  }
+ ]
+}
